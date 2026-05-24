@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perpustakaan Digital Buku AI - Onno W. Purbo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .book-card:hover { transform: translateY(-5px); transition: all 0.3s ease; }
+        .active-filter { background-color: #2563eb !important; color: white !important; }
+        .line-clamp-3 {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;  
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-blue-700 text-white py-12 shadow-lg">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl font-bold mb-2">Perpustakaan Digital Buku AI</h1>
+            <p class="text-xl opacity-90">Koleksi Lengkap Buku Kecerdasan Buatan oleh Onno W. Purbo dkk.</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        
+        <!-- Filters -->
+        <div class="flex flex-wrap justify-center gap-2 mb-10" id="filters">
+            <button onclick="filterBooks('all')" class="filter-btn px-6 py-2 rounded-full bg-white border border-blue-500 text-blue-500 font-semibold active-filter" data-category="all">Semua</button>
+            <button onclick="filterBooks('SD')" class="filter-btn px-6 py-2 rounded-full bg-white border border-blue-500 text-blue-500 font-semibold" data-category="SD">SD/MI</button>
+            <button onclick="filterBooks('SMP')" class="filter-btn px-6 py-2 rounded-full bg-white border border-blue-500 text-blue-500 font-semibold" data-category="SMP">SMP</button>
+            <button onclick="filterBooks('SMA')" class="filter-btn px-6 py-2 rounded-full bg-white border border-blue-500 text-blue-500 font-semibold" data-category="SMA">SMA</button>
+            <button onclick="filterBooks('SMK')" class="filter-btn px-6 py-2 rounded-full bg-white border border-blue-500 text-blue-500 font-semibold" data-category="SMK">SMK</button>
+            <button onclick="filterBooks('Guru')" class="filter-btn px-6 py-2 rounded-full bg-white border border-blue-500 text-blue-500 font-semibold" data-category="Guru">Guru</button>
+            <button onclick="filterBooks('Umum')" class="filter-btn px-6 py-2 rounded-full bg-white border border-blue-500 text-blue-500 font-semibold" data-category="Umum">Lainnya</button>
+        </div>
+
+        <!-- Book Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6" id="book-grid">
+            <!-- Books will be injected here -->
+        </div>
+    </main>
+
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <p class="opacity-75 mb-2">&copy; 2026 Perpustakaan Digital AI. Koleksi Buku oleh Onno W. Purbo.</p>
+            <p class="text-sm opacity-50">Situs ini dikembangkan secara otomatis oleh AI untuk kemudahan akses literasi digital.</p>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script>
+        const grid = document.getElementById('book-grid');
+        
+        function displayBooks(filteredBooks) {
+            grid.innerHTML = '';
+            filteredBooks.forEach(book => {
+                const card = document.createElement('div');
+                card.className = 'book-card bg-white rounded-xl shadow-md overflow-hidden flex flex-col border border-gray-100';
+                
+                // Get category color
+                let catColor = 'bg-blue-100 text-blue-700';
+                if(book.category === 'SD') catColor = 'bg-red-100 text-red-700';
+                if(book.category === 'SMP') catColor = 'bg-blue-100 text-blue-700';
+                if(book.category === 'SMA') catColor = 'bg-gray-100 text-gray-700';
+                if(book.category === 'SMK') catColor = 'bg-orange-100 text-orange-700';
+                if(book.category === 'Guru') catColor = 'bg-green-100 text-green-700';
+
+                card.innerHTML = `
+                    <div class="p-6 flex-grow flex flex-col justify-center items-center text-center">
+                        <div class="w-16 h-16 rounded-full bg-blue-50 flex items-center justify-center mb-4">
+                            <i class="fas fa-book-open text-2xl text-blue-600"></i>
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-wider px-2 py-1 rounded ${catColor} mb-2">${book.category}</span>
+                        <h3 class="font-bold text-gray-800 text-lg mb-4 line-clamp-3">${book.title}</h3>
+                    </div>
+                    <div class="p-4 bg-gray-50 border-t border-gray-100 mt-auto">
+                        <a href="viewer.html?file=${encodeURIComponent(book.file)}" class="block w-full text-center bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 rounded-lg transition duration-200">
+                            Baca Sekarang
+                        </a>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterBooks(category) {
+            // Update UI buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active-filter');
+                if(btn.dataset.category === category) btn.classList.add('active-filter');
+            });
+
+            if (category === 'all') {
+                displayBooks(books);
+            } else {
+                const filtered = books.filter(b => b.category === category);
+                displayBooks(filtered);
+            }
+        }
+
+        // Initial display
+        displayBooks(books);
+    </script>
+</body>
+</html>

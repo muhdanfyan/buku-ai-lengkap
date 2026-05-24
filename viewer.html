@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Membaca Buku - Perpustakaan Digital AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; }
+        .viewer-container { height: calc(100vh - 64px); }
+    </style>
+</head>
+<body class="bg-gray-100 flex flex-col h-screen">
+
+    <!-- Top Navigation -->
+    <nav class="bg-blue-800 text-white h-16 flex items-center px-4 shadow-md z-10">
+        <a href="index.html" class="flex items-center hover:opacity-80 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+            <span class="font-bold">Kembali ke Katalog</span>
+        </a>
+        <div class="ml-auto text-sm opacity-75 truncate max-w-xs md:max-w-md" id="book-title">
+            Memuat buku...
+        </div>
+    </nav>
+
+    <!-- PDF Viewer -->
+    <div class="viewer-container w-full bg-gray-600">
+        <iframe id="pdf-frame" src="" class="w-full h-full border-none"></iframe>
+    </div>
+
+    <script>
+        // Get file from URL parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        const fileName = urlParams.get('file');
+        
+        if (fileName) {
+            document.title = `Membaca: ${fileName} - Perpustakaan Digital AI`;
+            document.getElementById('book-title').textContent = fileName;
+            
+            // Set the iframe source to the local PDF file
+            document.getElementById('pdf-frame').src = encodeURIComponent(fileName);
+        } else {
+            alert('File tidak ditemukan!');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
