@@ -1,0 +1,36 @@
+#!/bin/bash
+FILES=(
+"BUKU AI Outline Buku Coding dan AI SD_MI.pdf|1xCcKSoehPA1j4kgPMrTJYFUoTuyPoMd4"
+"BUKU AI Outline semua Buku AI SMP dan SMA.pdf|1QvIaZIxMpNocZDQzz6e9rO1d3pUDEDC5"
+"BUKU AI SD-MI Kelas 5 Semester 1.pdf|1nyFmel2vfGWb5dc4PI-aEoXeMYVWsRhP"
+"BUKU AI SD-MI Kelas 5 Semester 2.pdf|1j4UXtaYrcbGuYhSDCCf93Lbyt3VTuc3Y"
+"BUKU AI SD-MI Kelas 6 Semester 1.pdf|1aCKwxijuUmqXK93kVyRE1Kjazp2hf5zD"
+"BUKU AI SD-MI Kelas 6 Semester 2.pdf|1ty6uo0yFjjy_0tbQKcyKT8vhQ8wTLxrx"
+"BUKU AI SMA Kelas 10 Semester 1.pdf|1RdmjCT42PbAwqYfXUZhZ1RNAsIBgbMD5"
+"BUKU AI SMA Kelas 10 Semester 2.pdf|1IJFvE3kPaFPQzkG_JzZCA2Egkrkk1SP8"
+"BUKU AI SMA Kelas 11 Semester 1.pdf|144_Bat3f2iRPhLDL3xerfDIn1CJNg-ne"
+"BUKU AI SMA Kelas 11 Semester 2.pdf|1_CLFAEC_0aw3oJg27XbW1kHf-MNErVLM"
+"BUKU AI SMA Kelas 12 Semester 1.pdf|16HOOEFi7NS-stNyYJgaZHVO2gyFDE0Pf"
+"BUKU AI SMA Kelas 12 Semester 2.pdf|1NJAKleOYFRSIj9ZTx6KBh4tpZDFTbyK1"
+"BUKU AI SMK Kelas 10 Semester 1.pdf|1b2naM8x7CsHSYUDHTSDrAhUDAQycU_8K"
+"BUKU AI SMK Kelas 10 Semester 2.pdf|1qkHj-jxzFEkzDqIWm0G7P36unTTrGyCk"
+"BUKU AI SMK Kelas 11 Semester 1.pdf|1LGR3tQPmmK2v_gOFXNDjYEp9u9_kg6NJ"
+"BUKU AI SMK Kelas 11 Semester 2.pdf|1Airkl82Ehu6g_bFWlew2hwJq4Q5_9lhe"
+"BUKU AI SMK Kelas 12 Semester 1.pdf|1rDtA239C-LLdNdryMYc3u1VF2Y3J5Au4"
+"BUKU AI SMK Kelas 12 Semester 2.pdf|1jeNqwFyb32FJIjhfDVTx65A3_zUQ6AV1"
+"BUKU AI SMP Kelas 7 Semester 1.pdf|1KMvhS9DvjPPPDHGX04jpgMoxSB016jBw"
+"BUKU AI SMP Kelas 7 Semester 2.pdf|1HIsa00ME5GCtX4QdIs3c-4s0vW83TH3H"
+"BUKU AI SMP Kelas 8 Semester 1.pdf|1ZmADryXc-5GPQXC1ErrY5HN7D-laIueh"
+"BUKU AI SMP Kelas 8 Semester 2.pdf|1uAQLt0BlXo1IYxu-XheOjhAMgzg1eq-6"
+"BUKU AI SMP Kelas 9 Semester 1.pdf|1nOxo8lRC7AKOkAXJiXFmx7F2Y7hYm2G7"
+"BUKU AI SMP Kelas 9 Semester 2.pdf|1d8wSeSqX6jqDGZ5eDx1tVKMV_bZYQLTk"
+"Onno W Purbo, Mengadopsi AI di Kelas, 2024.pdf|1NdUKNlE_6_3SDg_W3a5T-GwqRVB87REk"
+"Onno W Purbo, Buku Pegangan AI Guru v1.pdf|1cbIwqqGp3xGYZhFN92bEV6G1q2abOS6C"
+"Onno W Purbo, Buku Pegangan AI Guru v2.pdf|1QEekHck8-j8f6WHZeBBw7xVS91IBfVPA"
+)
+
+for item in "${FILES[@]}"; do
+  IFS='|' read -r name id <<< "$item"
+  echo "Downloading $name (ID: $id)..."
+  curl -L "https://drive.google.com/uc?export=download&id=$id" -o "$name"
+done
